@@ -1,0 +1,15 @@
+services:
+  signaling:
+    build: ./signaling-server
+    container_name: remote-signaling
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+
+  coturn:
+    image: coturn/coturn:latest
+    container_name: remote-coturn
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./coturn/turnserver.conf:/etc/coturn/turnserver.conf:ro

@@ -1,0 +1,22 @@
+[package]
+name = "mi-escritorio-remoto"
+version = "0.1.0"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+webrtc = "0.11"
+enigo = "0.2"
+xcap = "0.0.14"
+openh264 = "0.6"
+bytes = "1"
+argon2 = "0.5"
+rand = "0.8"
+tokio-tungstenite = "0.23"
+futures-util = "0.3"
