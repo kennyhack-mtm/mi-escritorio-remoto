@@ -1,0 +1,32 @@
+name: Compilar EXE Portable
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Compilar .exe portable
+        working-directory: ./desktop-app
+        run: |
+          npm install
+          npm run tauri build -- --no-bundle
+
+      - name: Subir ejecutable portable
+        uses: actions/upload-artifact@v4
+        with:
+          name: mi-escritorio-remoto-portable
+          path: desktop-app/src-tauri/target/release/mi-escritorio-remoto.exe
