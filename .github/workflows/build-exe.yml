@@ -19,6 +19,21 @@ jobs:
       - name: Instalar Rust
         uses: dtolnay/rust-toolchain@stable
 
+      - name: Crear icono por defecto para Windows
+        working-directory: ./desktop-app/src-tauri
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path icons
+          Add-Type -AssemblyName System.Drawing
+          $bmp = New-Object System.Drawing.Bitmap(32, 32)
+          $g = [System.Drawing.Graphics]::FromImage($bmp)
+          $g.Clear([System.Drawing.Color]::DodgerBlue)
+          $g.Dispose()
+          $icon = [System.Drawing.Icon]::FromHandle($bmp.GetHicon())
+          $fs = [System.IO.File]::OpenWrite("icons\icon.ico")
+          $icon.Save($fs)
+          $fs.Close()
+
       - name: Compilar .exe portable
         working-directory: ./desktop-app
         run: |
